@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Mabar Overlay — TikTok Live Studio</title>
+  <link rel="stylesheet" href="/shared/tokens.css" />
+  <link rel="stylesheet" href="/overlay/overlay.css" />
+</head>
+<body>
+  <div class="overlay-stage">
+    <!-- Toast Notifikasi Masuk (SociaBuzz-style + progress bar) -->
+    <div id="alertToast" class="alert-bar" aria-live="polite">
+      <div class="alert-avatar">
+        <img id="alertAvatar" class="avatar-img" alt="" referrerpolicy="no-referrer" hidden />
+        <span id="alertInitials" class="avatar-fallback">VP</span>
+      </div>
+      <div class="alert-copy">
+        <div class="alert-headline">
+          <span id="alertName" class="alert-name">@viewer</span>
+          <span id="alertPoints" class="alert-points">+5 koin</span>
+        </div>
+        <div id="alertMeta" class="alert-meta">Masuk antrian · TikTok Gift</div>
+      </div>
+      <div id="alertProgress" class="alert-progress"></div>
+    </div>
+
+    <!-- Broadcast Chess Editorial HUD Bar -->
+    <section class="hud-bar" aria-label="Status Antrian VIP">
+      <div class="hud-grid">
+        <!-- Kiri: Antrian #1 (Avatar + Username TikTok + Mode & Saldo) -->
+        <div class="hud-active">
+          <div class="hud-kicker-row">
+            <span class="chess-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11 2h2v2.2h2.2v2H13v1.9c1.9.3 3.7 1.2 4.7 2.8.8 1.3.8 3.2-.2 4.7-.5.8-1.1 1.4-1.7 1.9H8.2c-.6-.5-1.2-1.1-1.7-1.9-1-1.5-1-3.4-.2-4.7 1-1.6 2.8-2.5 4.7-2.8V6.2H8.8v-2H11V2Zm-4.2 17h10.4l.8 2.8H6l.8-2.8Z"/>
+              </svg>
+            </span>
+            <span id="hudTitle" class="hud-title">vip mabar</span>
+            <span class="sep-dot" aria-hidden="true"></span>
+            <span id="liveDot" class="live-dot idle"></span>
+            <span id="rankText" class="rank-text">Standby</span>
+          </div>
+
+          <div class="player-row">
+            <div class="avatar-pedestal">
+              <div id="avatarFrame" class="avatar-frame idle">
+                <img id="playerAvatar" class="avatar-img" alt="" referrerpolicy="no-referrer" hidden />
+                <span id="playerInitials" class="avatar-fallback">VP</span>
+              </div>
+              <span id="avatarRankTag" class="avatar-rank-tag" hidden>#1</span>
+            </div>
+
+            <div class="player-copy">
+              <div id="playerName" class="player-name">Slot VIP Kosong</div>
+              <div class="player-meta">
+                <span id="modeIcon" class="mode-icon" hidden></span>
+                <span id="playerMode" class="meta-mode">Min 3 koin / Rp3.000</span>
+                <span id="metaDivider" class="meta-div" hidden>·</span>
+                <span id="playerPoints" class="meta-points" hidden>0 koin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan (Sebelahnya): Jumlah Antrian -->
+        <div class="hud-count">
+          <span class="count-label">Antrian</span>
+          <div id="queueCountSlot" class="count-slot">0</div>
+          <span id="queueSub" class="count-sub">kosong</span>
+        </div>
+      </div>
+
+      <!-- Strip Bawah Terintegrasi: Urutan Berikutnya -->
+      <div id="nextRow" class="hud-next" hidden>
+        <span class="next-label">Berikutnya</span>
+        <div id="nextList" class="next-items"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/shared/slotCounter.js"></script>
+  <script src="/overlay/overlay.js"></script>
+</body>
+</html>

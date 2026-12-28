@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: oklch(0.175 0.004 135);
+  --surface: oklch(0.21 0.006 135);
+  --surface-2: oklch(0.245 0.008 130);
+  --surface-3: oklch(0.275 0.01 130);
+  --surface-hud: oklch(0.195 0.006 135 / 0.96);
+
+  --text: oklch(0.958 0.007 115);
+  --muted: oklch(0.71 0.012 120);
+  --subtle: oklch(0.54 0.012 125);
+  --line: oklch(0.295 0.011 130);
+
+  --accent: oklch(0.92 0.145 122);
+  --accent-wash: oklch(0.92 0.145 122 / 0.07);
+  --on-accent: oklch(0.21 0.04 128);
+
+  --warn: oklch(0.84 0.10 88);
+  --danger: oklch(0.67 0.15 22);
+
+  --heading: 'Manrope', system-ui, -apple-system, sans-serif;
+  --body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+
+  --z-base: 1;
+  --z-sticky: 10;
+  --z-modal: 20;
+  --z-toast: 30;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Pixel-locked GPU SlotCounter */
+.slot-counter {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--heading);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--slot-h, 30px);
+  height: var(--slot-h, 30px);
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.slot-col {
+  display: inline-block;
+  height: var(--slot-h, 30px);
+  overflow: hidden;
+  position: relative;
+}
+
+.slot-reel {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transition: transform 420ms var(--ease-out);
+}
+
+.slot-reel.no-anim {
+  transition: none !important;
+}
+
+.slot-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--slot-h, 30px);
+  min-height: var(--slot-h, 30px);
+  max-height: var(--slot-h, 30px);
+  line-height: var(--slot-h, 30px);
+  flex: 0 0 var(--slot-h, 30px);
+}
+
+.slot-static {
+  display: inline-flex;
+  align-items: center;
+  height: var(--slot-h, 30px);
+  line-height: var(--slot-h, 30px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

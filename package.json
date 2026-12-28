@@ -1,0 +1,12 @@
+{
+  "name": "chess-vip-queue",
+  "version": "1.0.0",
+  "description": "VIP Chess Mabar Queue Overlay & Streamer Dashboard for TikFinity and SociaBuzz",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

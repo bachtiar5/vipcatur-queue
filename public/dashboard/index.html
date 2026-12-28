@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vipcatur. — Kontrol Antrian VIP</title>
+  <link rel="stylesheet" href="/shared/tokens.css" />
+  <link rel="stylesheet" href="/dashboard/dashboard.css" />
+</head>
+<body>
+  <!-- Atmospheric Tilted Chess Baseplate + Pointer Spotlight -->
+  <div class="chess-atmosphere" aria-hidden="true">
+    <div class="chess-grid-plane"></div>
+    <div class="chess-spotlight"></div>
+    <div class="chess-vignette"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Minimal Editorial Header -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11 2h2v2.2h2.2v2H13v1.9c1.9.3 3.7 1.2 4.7 2.8.8 1.3.8 3.2-.2 4.7-.5.8-1.1 1.4-1.7 1.9H8.2c-.6-.5-1.2-1.1-1.7-1.9-1-1.5-1-3.4-.2-4.7 1-1.6 2.8-2.5 4.7-2.8V6.2H8.8v-2H11V2Zm-4.2 17h10.4l.8 2.8H6l.8-2.8Z"/>
+          </svg>
+        </span>
+        <span class="wordmark">vipcatur<span class="wordmark-dot">.</span></span>
+        <span class="status-inline" id="tikfinityStatus" title="WebSocket ws://localhost:21213/">
+          <span class="status-dot" id="tikfinityDot"></span>
+          <span id="tikfinityText">Menunggu TikFinity</span>
+        </span>
+      </div>
+
+      <div class="header-actions">
+        <a href="/overlay" target="_blank" rel="noopener" class="text-link">Buka Overlay ↗</a>
+        <button id="copyOverlayBtn" class="cta-pill" type="button">
+          <span>Copy Link TikTok Studio</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Open Editorial Telemetry Strip (Zero Boxes, Hairlines Only) -->
+    <section class="telemetry-strip" aria-label="Ringkasan Antrian">
+      <div class="telemetry-cell">
+        <span class="telemetry-label">Total antrian</span>
+        <div id="statQueue" class="telemetry-value accent">0</div>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-label">Saldo pemain #1</span>
+        <div id="statPoints" class="telemetry-value">0</div>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-label">Pending (&lt;3 koin)</span>
+        <div id="statPending" class="telemetry-value">0</div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Editorial Workspace -->
+    <main class="workspace">
+      <div class="workspace-main">
+        <!-- Borderless Underline Navigation -->
+        <nav class="tab-nav" role="tablist" aria-label="Menu Kontrol">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="live" type="button">Kontrol Live</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="manual" type="button">Tambah &amp; Simulasi</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="settings" type="button">Pengaturan</button>
+          <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+        </nav>
+
+        <!-- TAB 1: KONTROL LIVE -->
+        <div class="tab-pane active" data-pane="live">
+          <section class="editorial-section">
+            <div class="section-head">
+              <h2>Sedang Main (#1)</h2>
+              <span class="section-meta" id="activeSourceMeta">Standby</span>
+            </div>
+            <div id="nowPlayingContainer"></div>
+          </section>
+
+          <section class="editorial-section">
+            <div class="section-head">
+              <h2>Antrian Berikutnya</h2>
+              <button id="clearAllBtn" class="subtle-action danger" type="button">Reset semua</button>
+            </div>
+            <div id="queueList" class="hairline-list"></div>
+          </section>
+
+          <section class="editorial-section">
+            <div class="section-head">
+              <h2>Saldo Belum Cukup (&lt; 3 koin / 3k)</h2>
+              <span class="section-meta">Otomatis naik saat &ge; 3 koin / 3k</span>
+            </div>
+            <div id="pendingList" class="hairline-list"></div>
+          </section>
+        </div>
+
+        <!-- TAB 2: TAMBAH & SIMULASI -->
+        <div class="tab-pane" data-pane="manual">
+          <section class="editorial-section">
+            <div class="section-head">
+              <h2>Simulasi Cepat</h2>
+              <span class="section-meta">Cek langsung di preview kanan</span>
+            </div>
+            <div class="sim-strip">
+              <button class="ghost-btn" data-sim="tiktok-3" type="button">+3 Koin (Bullet)</button>
+              <button class="ghost-btn" data-sim="tiktok-5" type="button">+5 Koin (Blitz)</button>
+              <button class="ghost-btn" data-sim="sociabuzz-10" type="button">+Rp10.000 SociaBuzz</button>
+              <button class="ghost-btn" data-sim="tiktok-2" type="button">+2 Koin (Pending)</button>
+            </div>
+          </section>
+
+          <section class="editorial-section">
+            <div class="section-head">
+              <h2>Tambah Viewer Manual</h2>
+            </div>
+            <form id="manualForm" class="clean-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="manualUsername">Username TikTok / Nama</label>
+                  <input id="manualUsername" type="text" placeholder="contoh: andi_chess" required />
+                </div>
+                <div class="field narrow">
+                  <label for="manualPoints">Koin / K</label>
+                  <input id="manualPoints" type="number" min="1" value="5" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="manualSource">Sumber</label>
+                  <select id="manualSource">
+                    <option value="tiktok">TikTok Gift</option>
+                    <option value="sociabuzz">SociaBuzz</option>
+                    <option value="manual">Manual</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="manualAvatar">URL Foto Profil (opsional)</label>
+                  <input id="manualAvatar" type="url" placeholder="https://..." />
+                </div>
+              </div>
+              <div class="form-footer">
+                <button type="submit" class="cta-pill"><span>Masukkan ke Antrian</span></button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- TAB 3: PENGATURAN -->
+        <div class="tab-pane" data-pane="settings">
+          <section class="editorial-section">
+            <div class="section-head">
+              <h2>Kustomisasi Overlay</h2>
+            </div>
+            <form id="configForm" class="clean-form">
+              <div class="field">
+                <label for="cfgTitle">Judul Overlay</label>
+                <input id="cfgTitle" type="text" maxlength="28" value="vip mabar" />
+              </div>
+
+              <label class="toggle-row">
+                <input id="cfgShowNext" type="checkbox" checked />
+                <span>Tampilkan strip urutan berikutnya (#2–#4) di overlay</span>
+              </label>
+
+              <label class="toggle-row">
+                <input id="cfgShowAlerts" type="checkbox" checked />
+                <span>Tampilkan notifikasi pop-up saat gift / donasi masuk</span>
+              </label>
+
+              <div class="field">
+                <label for="cfgToken">SociaBuzz Webhook Token (opsional)</label>
+                <input id="cfgToken" type="text" placeholder="Kosongkan jika tidak pakai token" />
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="cta-pill"><span>Simpan Pengaturan</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="editorial-section">
+            <div class="section-head">
+              <h2>Endpoint Integrasi</h2>
+            </div>
+            <div class="endpoint-list">
+              <div class="endpoint-row">
+                <span class="endpoint-key">Overlay Link</span>
+                <code id="overlayUrlCode">http://localhost:3456/overlay</code>
+              </div>
+              <div class="endpoint-row">
+                <span class="endpoint-key">TikFinity WebSocket</span>
+                <code>ws://localhost:21213/</code>
+              </div>
+              <div class="endpoint-row">
+                <span class="endpoint-key">SociaBuzz Webhook</span>
+                <code>POST /webhook/sociabuzz</code>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Persistent Right Column: Live TikTok Studio Preview -->
+      <aside class="workspace-preview">
+        <div class="preview-head">
+          <span class="preview-title">Preview TikTok Studio</span>
+          <span class="preview-note">Live 1:1</span>
+        </div>
+        <div class="preview-canvas">
+          <iframe src="/overlay" title="Preview Overlay TikTok Studio" class="preview-iframe"></iframe>
+        </div>
+        <div class="preview-caption">
+          Paste <code>/overlay</code> sebagai <strong>Link</strong> di TikTok Live Studio. Background otomatis transparan di atas papan catur.
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="dashToast" class="dash-toast" role="status" aria-live="polite"></div>
+
+  <script src="/shared/slotCounter.js"></script>
+  <script src="/dashboard/dashboard.js"></script>
+</body>
+</html>
